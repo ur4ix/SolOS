@@ -7,6 +7,8 @@
   Fake sites don't open. Swapped addresses get caught. Your trading stays separate from everything else.
 </p>
 
+https://github.com/user-attachments/assets/81da67ca-22ad-4d01-8a0b-bffb36b57a59
+
 <p align="center">
   <img src="https://img.shields.io/badge/based%20on-Debian%2013-A81D33?logo=debian&logoColor=white">
   <img src="https://img.shields.io/badge/desktop-KDE%20Plasma-1D99F3?logo=kde&logoColor=white">

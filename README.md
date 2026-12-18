@@ -150,7 +150,7 @@ Security tools for crypto are a favourite way to steal wallets. So don't take ou
 - **Build it yourself** and compare the result with the release:
   ```bash
   # on Debian 13
-  git clone https://github.com/realflikero/SolOS && cd SolOS
+  git clone https://github.com/ur4ix/SolOS && cd SolOS
   sudo ./build.sh        # ISO + SHA256SUMS appear in out/
   ```
 - **SolOS never touches your keys.** No preinstalled wallets, no custom extensions. Install Phantom or

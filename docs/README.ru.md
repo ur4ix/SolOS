@@ -89,6 +89,15 @@ config/includes.chroot/     файлы, которые копируются в �
 tools/make-wallpaper.py     генератор обоев
 ```
 
+## ⬇ Скачать
+
+Последний релиз: https://github.com/ur4ix/SolOS/releases/latest
+
+1. Скачай **обе** части `SolOS.part1.rar` и `SolOS.part2.rar` и файл `SHA256SUMS`.
+   ISO весит 2.5 ГБ, а GitHub принимает до 2 ГБ на файл, поэтому образ разбит на две части.
+2. Положи обе части в одну папку и открой `SolOS.part1.rar` через WinRAR или 7-Zip. Получится `.iso`.
+3. Проверь хэш: Windows `Get-FileHash SolOS-*.iso -Algorithm SHA256`, Linux `sha256sum -c SHA256SUMS`.
+
 ## Как собрать ISO
 
 Сборка работает только на Linux. С Windows проще всего так:

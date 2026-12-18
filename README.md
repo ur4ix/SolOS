@@ -128,10 +128,18 @@ and a boot splash, lock screen and installer in the same style.
 
 ## 🚀 Quick start
 
-1. Download the ISO and `SHA256SUMS` from [Releases](../../releases).
-2. Check the hash:
+<p align="center">
+  <a href="https://github.com/ur4ix/SolOS/releases/latest"><img src="https://img.shields.io/badge/Download-SolOS%20ISO-63F5C8?style=for-the-badge&logo=linux&logoColor=0D0A1C&labelColor=B7A4FF" alt="Download SolOS ISO"></a>
+</p>
+
+1. Download **both** `SolOS.part1.rar` and `SolOS.part2.rar` plus `SHA256SUMS` from the
+   [latest release](https://github.com/ur4ix/SolOS/releases/latest).
+   The ISO is 2.5 GB and GitHub allows 2 GB per file, so it comes in two parts.
+2. Put both parts in one folder and open `SolOS.part1.rar` with WinRAR or 7-Zip
+   (Linux: `unrar x SolOS.part1.rar`). You get the `.iso`.
+   Then check the hash:
    - Linux/macOS: `sha256sum -c SHA256SUMS`
-   - Windows: `Get-FileHash SolOS-*.iso -Algorithm SHA256`
+   - Windows: `Get-FileHash SolOS-*.iso -Algorithm SHA256` and compare with `SHA256SUMS`
 3. Run it:
    - **VM**: VirtualBox / VMware → new VM → Linux / Debian 64-bit → 4 GB RAM, 30 GB disk → attach the ISO.
      In VirtualBox set **Display → Graphics Controller: VBoxSVGA** and turn **3D acceleration off**

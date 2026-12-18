@@ -9,6 +9,7 @@ config/chroot
 config/common
 config/source
 *.iso
+*.rar
 *.log
 out/
 

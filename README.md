@@ -196,11 +196,11 @@ tools/                      README banner and demo GIF generators, vm-paste.ps1 
 - [x] SolOS Shield: phishing filter + Clipboard Guard
 - [x] Post-quantum HTTPS locked on in every browser
 - [x] Pixel-art desktop, boot splash, lock screen, installer and first-boot guide
-- [ ] **$100K mcap — Burner Mode**: boot into a RAM-only session with a throwaway wallet,
+- [ ] **Burner Mode**: boot into a RAM-only session with a throwaway wallet,
       sweep everything to your main wallet with one click, nothing left on disk after shutdown
-- [ ] **$250K mcap — Panic button + Stream mode**: one hotkey closes the trading browser, clears the clipboard and locks the screen;
+- [ ] **Panic button + Stream mode**: one hotkey closes the trading browser, clears the clipboard and locks the screen;
       stream mode hides balances and addresses on screen
-- [ ] **$500K mcap — Desktop widget**: SOL price, priority fees and network status on the desktop
+- [ ] **Desktop widget**: SOL price, priority fees and network status on the desktop
 
 ## 🪙 $SOLOS
 

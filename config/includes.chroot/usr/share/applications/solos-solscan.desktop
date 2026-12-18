@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Solscan
+Comment=Solana block explorer
+Exec=/usr/local/bin/solos-trade https://solscan.io
+Icon=/usr/share/solos/icons/solscan.svg
+Terminal=false
+Categories=Network;Finance;

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=SolOS Clipboard Guard
+Exec=/usr/bin/python3 /usr/lib/solos-shield/clipboard_guard.py
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

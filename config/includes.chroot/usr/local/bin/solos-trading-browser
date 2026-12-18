@@ -1,0 +1,6 @@
+#!/bin/sh
+# Full browser window of the isolated TRADING profile (where the wallet lives).
+PROFILE="$HOME/.config/solos-trading"
+mkdir -p "$PROFILE"
+if [ $# -eq 0 ]; then set -- https://pump.fun; fi
+exec chromium --user-data-dir="$PROFILE" --password-store=basic --class=solos-trade "$@"

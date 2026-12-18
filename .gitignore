@@ -1,0 +1,21 @@
+# live-build working dirs
+.build/
+cache/
+chroot/
+binary/
+config/binary
+config/bootstrap
+config/chroot
+config/common
+config/source
+*.iso
+*.log
+out/
+
+# Shield generated data
+config/includes.chroot/var/lib/solos-shield/
+SHA256SUMS
+_to_delete/
+
+# design work files (final assets live in config/includes.chroot)
+branding/

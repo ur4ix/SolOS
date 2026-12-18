@@ -1,0 +1,6 @@
+#!/bin/sh
+# Opens the SolOS welcome guide in its own small app window.
+PROFILE="$HOME/.config/solos-welcome"
+mkdir -p "$PROFILE"
+exec chromium --user-data-dir="$PROFILE" --password-store=basic --no-first-run \
+  --app=file:///usr/share/solos/welcome/index.html --window-size=960,680 --class=solos-welcome

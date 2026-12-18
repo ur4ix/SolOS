@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="name">
+  <title id="name">Pixel art protection shield</title>
+  <path id="shield" fill="#286cda" d="M29 10h6v3h7v3h8v3h3v18h-3v6h-4v4h-5v4h-5v3h-8v-3h-5v-4h-5v-4h-4v-6h-3V19h3v-3h8v-3h7z"/>
+  <path id="face" fill="#1749a3" d="M29 15h6v3h7v3h6v15h-3v5h-3v3h-5v3h-3v2h-4v-2h-3v-3h-5v-3h-3v-5h-3V21h6v-3h7z"/>
+  <path id="highlight" fill="#68bbff" d="M29 10h6v3h7v3h8v3h-8v-3h-7v-2h-6v2h-7v3h-8v-3h8v-3h7zM11 19h3v17h-3z"/>
+  <path id="check" fill="#e1fff6" d="M39 24h5v5h-4v4h-4v4h-4v4h-5v-4h-4v-4h-3v-5h5v4h4v3h2v-3h4v-4h4z"/>
+</svg>

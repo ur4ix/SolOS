@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""solos-shield - control SolOS Shield.
+
+  solos-shield status            show protection status
+  solos-shield check <url>       is this domain on the blocklist?
+  solos-shield update            download fresh scam lists now
+  solos-shield block <domain>    add a domain to the blocklist   (asks for password)
+  solos-shield allow <domain>    never block a domain            (asks for password)
+"""
+import json, os, socket, subprocess, sys, time
+
+ETC, VAR = "/etc/solos", "/var/lib/solos-shield"
+HOSTS = os.path.join(VAR, "blocklist.hosts")
+UPDATER = "/usr/lib/solos-shield/shield_update.py"
+G, R, Y, B, N = "\033[32m", "\033[31m", "\033[33m", "\033[1m", "\033[0m"
+
+
+def norm(d):
+    d = d.strip().lower()
+    if "://" in d:
+        d = d.split("://", 1)[1]
+    return d.split("/", 1)[0].split(":", 1)[0].rstrip(".")
+
+
+def in_blocklist(domain):
+    needle = "0.0.0.0 " + domain + "\n"
+    try:
+        with open(HOSTS) as f:
+            return any(line == needle for line in f)
+    except FileNotFoundError:
+        return False
+
+
+def resolves_to_zero(domain):
+    try:
+        return socket.gethostbyname(domain) == "0.0.0.0"
+    except OSError:
+        return False
+
+
+PQ_HOST = "pq.cloudflareresearch.com"
+PQ_GROUP = "X25519MLKEM768"
+POLICIES = ["/etc/chromium/policies/managed/solos.json", "/usr/lib/firefox-esr/distribution/policies.json"]
+
+
+def pq_policy_on():
+    ok = 0
+    for p in POLICIES:
+        try:
+            d = json.load(open(p))
+            d = d.get("policies", d)
+            ok += d.get("PostQuantumKeyAgreementEnabled") is True
+        except Exception:
+            pass
+    return ok == len(POLICIES)
+
+
+def pq_live_test():
+    """Real TLS handshake that only succeeds with the hybrid post-quantum group."""
+    try:
+        r = subprocess.run(["openssl", "s_client", "-connect", PQ_HOST + ":443", "-servername", PQ_HOST,
+                            "-groups", PQ_GROUP, "-brief"],
+                           input="", capture_output=True, text=True, timeout=12)
+    except FileNotFoundError:
+        return "no-openssl"
+    except subprocess.TimeoutExpired:
+        return "offline"
+    out = r.stdout + r.stderr
+    import re
+    if r.returncode == 0 and re.search(r"(Negotiated TLS1\.3 group|Temp Key)\s*:\s*" + PQ_GROUP, out):
+        return "ok"
+    if "SSL_CONF_cmd" in out or ("group" in out.lower() and ("fail" in out.lower() or "error" in out.lower())):
+        return "unsupported"
+    return "offline"
+
+
+def pq_status():
+    pol = pq_policy_on()
+    live = pq_live_test()
+    if live == "ok":
+        msg = f"{G}on{N} (ML-KEM-768 handshake with {PQ_HOST} OK)"
+    elif live == "offline":
+        msg = f"{Y}not tested{N} (no connection to {PQ_HOST})"
+    else:
+        msg = f"{Y}not tested{N} (this system's OpenSSL has no ML-KEM)"
+    print(f"  Post-quantum TLS   : {msg}")
+    print(f"  Browsers locked PQ : {G+'yes' if pol else R+'no'}{N} (Chromium + Firefox policy)")
+
+
+def status():
+    print(f"{B}SolOS Shield{N}")
+    try:
+        meta = json.load(open(os.path.join(VAR, "meta.json")))
+        age = (time.time() - meta["updated"]) / 3600
+        print(f"  Phishing blocklist : {G}{meta['domains']:,} domains{N} (updated {age:.0f} h ago)")
+    except Exception:
+        print(f"  Phishing blocklist : {R}not built yet{N} - run: solos-shield update")
+    sample = None
+    try:
+        with open(HOSTS) as f:
+            next(f)
+            sample = next(f).split()[1]
+    except Exception:
+        pass
+    if sample:
+        ok = resolves_to_zero(sample)
+        print(f"  DNS filter         : {G+'working' if ok else R+'NOT active'}{N} (test: {sample})")
+    running = subprocess.run(["pgrep", "-f", "clipboard_guard.py"], capture_output=True).returncode == 0
+    print(f"  Clipboard Guard    : {G+'running' if running else Y+'not running'}{N}")
+    pq_status()
+
+
+def check(target):
+    d = norm(target)
+    if in_blocklist(d):
+        print(f"{R}{B}BLOCKED{N}  {d} is a known scam / phishing domain.")
+    else:
+        print(f"{Y}not listed{N}  {d} is not on the blocklist (that does NOT prove it's safe).")
+
+
+def edit_list(kind, domain):
+    d = norm(domain)
+    path = os.path.join(ETC, f"shield-{kind}.list")
+    if os.geteuid() != 0:
+        os.execvp("pkexec", ["pkexec", sys.argv[0], kind, d])
+    with open(path, "a") as f:
+        f.write(d + "\n")
+    subprocess.run([sys.executable, UPDATER, "--offline"], check=False)
+    print(f"{d} added to {kind} list.")
+
+
+def main():
+    a = sys.argv[1:]
+    if not a or a[0] in ("-h", "--help", "help"):
+        print(__doc__); return
+    cmd = a[0]
+    if cmd == "status":
+        status()
+    elif cmd == "check" and len(a) == 2:
+        check(a[1])
+    elif cmd == "update":
+        sys.exit(subprocess.run(["systemctl", "start", "solos-shield-update.service"]).returncode)
+    elif cmd in ("block", "allow") and len(a) == 2:
+        edit_list(cmd, a[1])
+    else:
+        print(__doc__); sys.exit(2)
+
+
+if __name__ == "__main__":
+    main()

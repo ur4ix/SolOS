@@ -1,0 +1,10 @@
+#!/bin/sh
+# Opens a social site (X, Discord...) as an app window in a SEPARATE browser
+# profile, so links clicked there never open where your wallet lives.
+case "$1" in
+  https://*) ;;
+  *) echo "solos-social: only https:// URLs are allowed" >&2; exit 1 ;;
+esac
+PROFILE="$HOME/.config/solos-social"
+mkdir -p "$PROFILE"
+exec chromium --user-data-dir="$PROFILE" --password-store=basic --app="$1" --class=solos-social

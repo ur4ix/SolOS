@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="name">
+<title id="name">Pixel art Trash</title>
+<path fill="#53575b" d="M16 10h32v3h4v4h3v30h-3v4h-4v3H16v-3h-4v-4H9V17h3v-4h4z"/>
+<path fill="#282c31" d="M16 13h32v3h4v32h-4v3H16v-3h-4V16h4z"/>
+<path fill="#eae2d4" d="M28 17h8v3h9v4H19v-4h9z"/>
+<path fill="#bfb5a6" d="M22 27h20v14h-2v5H24v-5h-2z"/>
+<path fill="#282c31" d="M27 29h3v13h-3zm7 0h3v13h-3z"/>
+</svg>

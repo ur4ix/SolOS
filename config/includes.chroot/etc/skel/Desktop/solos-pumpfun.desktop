@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Pump.fun
+Comment=Launch and trade memecoins
+Exec=/usr/local/bin/solos-trade https://pump.fun
+Icon=/usr/share/solos/icons/pumpfun.svg
+Terminal=false
+Categories=Network;Finance;

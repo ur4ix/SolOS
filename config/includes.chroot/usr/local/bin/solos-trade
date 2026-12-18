@@ -1,0 +1,10 @@
+#!/bin/sh
+# Opens a trading site as a standalone app window
+# in the isolated SolOS trading profile (separate from everyday browsing).
+case "$1" in
+  https://*) ;;
+  *) echo "solos-trade: only https:// URLs are allowed" >&2; exit 1 ;;
+esac
+PROFILE="$HOME/.config/solos-trading"
+mkdir -p "$PROFILE"
+exec chromium --user-data-dir="$PROFILE" --password-store=basic --app="$1" --class=solos-trade

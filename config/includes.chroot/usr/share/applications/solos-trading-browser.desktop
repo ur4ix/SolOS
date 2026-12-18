@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Trading Browser
+Comment=Isolated browser for your wallet and trading sites
+Exec=/usr/local/bin/solos-trading-browser
+Icon=/usr/share/solos/icons/wallet.svg
+Terminal=false
+Categories=Network;Finance;

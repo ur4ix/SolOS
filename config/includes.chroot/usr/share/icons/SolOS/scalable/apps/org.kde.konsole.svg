@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="name">
+<title id="name">Terminal</title>
+<path fill="#53575b" d="M16 10h32v3h4v4h3v30h-3v4h-4v3H16v-3h-4v-4H9V17h3v-4h4z"/>
+<path fill="#282c31" d="M16 13h32v3h4v32h-4v3H16v-3h-4V16h4z"/>
+  <path id="prompt" fill="#eae2d4" d="M20 22h5v3h4v3h4v7h-4v3h-4v3h-5v-5h4v-3h4v-3h-4v-3h-4z"/>
+<path id="cursor" fill="#eae2d4" d="M36 37h10v4H36z"/>
+</svg>

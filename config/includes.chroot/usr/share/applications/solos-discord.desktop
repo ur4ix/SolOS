@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Discord
+Comment=Discord in a separate social profile (web app, always up to date)
+Exec=/usr/local/bin/solos-social https://discord.com/app
+Icon=/usr/share/solos/icons/chat.svg
+Terminal=false
+Categories=Network;Chat;

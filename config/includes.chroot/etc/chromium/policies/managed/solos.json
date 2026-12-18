@@ -1,0 +1,23 @@
+{
+  "ExtensionInstallBlocklist": [
+    "*"
+  ],
+  "ExtensionInstallAllowlist": [
+    "ddkjiahejlhfcafbddmgiahcphecmpfh",
+    "bfnaelmomeimhlpmgjnjophhpkkoljpa",
+    "bhhhlbepdkbapadjdnnojkbgioiodbic"
+  ],
+  "ExtensionInstallForcelist": [
+    "ddkjiahejlhfcafbddmgiahcphecmpfh;https://clients2.google.com/service/update2/crx"
+  ],
+  "PasswordManagerEnabled": false,
+  "AutofillAddressEnabled": false,
+  "AutofillCreditCardEnabled": false,
+  "BackgroundModeEnabled": false,
+  "HttpsOnlyMode": "force_enabled",
+  "DnsOverHttpsMode": "off",
+  "MetricsReportingEnabled": false,
+  "DefaultNotificationsSetting": 2,
+  "DefaultPopupsSetting": 2,
+  "PostQuantumKeyAgreementEnabled": true
+}

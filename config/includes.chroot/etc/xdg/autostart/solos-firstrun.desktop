@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=SolOS first run
+Exec=/usr/local/bin/solos-firstrun
+OnlyShowIn=KDE;
+NoDisplay=true

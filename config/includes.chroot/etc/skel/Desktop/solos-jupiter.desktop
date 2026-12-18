@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Jupiter
+Comment=Swap aggregator
+Exec=/usr/local/bin/solos-trade https://jup.ag
+Icon=/usr/share/solos/icons/jupiter.svg
+Terminal=false
+Categories=Network;Finance;

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="name">
+<title id="name">Dolphin file manager</title>
+<path fill="#53575b" d="M16 10h32v3h4v4h3v30h-3v4h-4v3H16v-3h-4v-4H9V17h3v-4h4z"/>
+<path fill="#282c31" d="M16 13h32v3h4v32h-4v3H16v-3h-4V16h4z"/>
+  <path id="tab" fill="#bfb5a6" d="M17 20h11v3h3v3h15v3H17v7h-3V23h3z"/>
+<path id="folder" fill="#eae2d4" d="M20 28h28v3h2v7h-2v5h-3v3H15v-3h-2v-5h3v-6h4z"/>
+<path id="label" fill="#8f8577" d="M32 36h11v2H32zm0 4h7v2h-7z"/>
+</svg>

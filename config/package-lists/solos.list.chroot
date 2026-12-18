@@ -1,0 +1,59 @@
+# --- Desktop ---
+kde-plasma-desktop
+sddm
+konsole
+dolphin
+kate
+ark
+gwenview
+okular
+kde-spectacle
+plasma-nm
+plasma-pa
+plasma-firewall
+fonts-noto
+fonts-noto-color-emoji
+papirus-icon-theme
+
+# --- Installer (graphical, with disk encryption option) ---
+calamares
+calamares-settings-debian
+
+# --- Browsers: trading (Chromium, isolated profile) + everyday (Firefox) ---
+chromium
+firefox-esr
+
+# --- Security ---
+ufw
+apparmor
+apparmor-profiles
+apparmor-utils
+unattended-upgrades
+keepassxc
+cryptsetup
+
+# --- System ---
+network-manager
+firmware-linux-free
+firmware-misc-nonfree
+sudo
+curl
+openssl
+
+# --- SolOS Shield ---
+dnsmasq-base
+python3
+python3-dbus
+libnotify-bin
+kdialog
+polkitd
+pkexec
+
+# --- Trader apps ---
+
+# --- Branding ---
+sddm-theme-breeze
+
+# --- Boot splash ---
+plymouth
+plymouth-themes

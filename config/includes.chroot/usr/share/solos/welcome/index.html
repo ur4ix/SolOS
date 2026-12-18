@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Welcome to SolOS</title>
+<style>
+  @font-face { font-family: "Pixelify"; src: url("fonts/pixelify-sans-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Pixelify"; src: url("fonts/pixelify-sans-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Pixelify"; src: url("fonts/pixelify-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+
+  :root {
+    --night: #0D0A1C;
+    --dusk: #1E1733;
+    --panel: #241B3D;
+    --frame: #4A3B7A;
+    --lavender: #B7A4FF;
+    --mint: #63F5C8;
+    --text: #EEEAFE;
+    --dim: #A49CC8;
+    --danger: #FF7A8A;
+    --px: 4px;                       /* one "pixel" of the UI */
+    --pixel: "Pixelify", "DejaVu Sans Mono", monospace;
+    --body: "Noto Sans", "DejaVu Sans", sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: var(--body); color: var(--text); background: var(--night);
+    overflow: hidden; -webkit-font-smoothing: antialiased;
+  }
+  img { image-rendering: pixelated; }
+
+  /* ---------- scene ---------- */
+  .scene {
+    position: fixed; inset: 0;
+    background: url("../../wallpapers/SolOS/solos.png") center 35% / cover no-repeat;
+    image-rendering: pixelated;
+  }
+  .scene::after {           /* keep the bottom readable, leave the sky alone */
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, rgba(13,10,28,0) 30%, rgba(13,10,28,.72) 62%, rgba(13,10,28,.95) 100%);
+  }
+
+  .app { position: relative; height: 100%; display: flex; flex-direction: column; padding: 28px 32px 26px; }
+
+  /* ---------- pixel frame: hard border + stepped corners ---------- */
+  .frame {
+    background: var(--panel);
+    border: var(--px) solid var(--frame);
+    box-shadow: inset 0 var(--px) 0 rgba(183,164,255,.10);
+    clip-path: polygon(var(--px) 0, calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
+                       100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)),
+                       calc(100% - var(--px)) 100%, var(--px) 100%, var(--px) calc(100% - var(--px)),
+                       0 calc(100% - var(--px)), 0 var(--px), var(--px) var(--px));
+  }
+
+  /* ---------- stage (upper area, over the sky) ---------- */
+  .stage { flex: 1; position: relative; }
+  .slide { position: absolute; inset: 0; display: none; }
+  .slide.on { display: block; animation: in .18s steps(3) both; }
+  @keyframes in { from { opacity: 0; } to { opacity: 1; } }
+  @media (prefers-reduced-motion: reduce) { .slide.on { animation: none; } }
+
+  .title {
+    font-family: var(--pixel); font-weight: 700; font-size: 44px; line-height: 1.05;
+    letter-spacing: .5px; max-width: 520px;
+    text-shadow: var(--px) var(--px) 0 var(--night);
+  }
+  .sub { margin-top: 12px; max-width: 470px; color: var(--dim); font-size: 16px; line-height: 1.5; }
+
+  /* things that appear on the stage for some slides */
+  .lanes { position: absolute; left: 0; right: 0; bottom: 18px; display: grid; grid-template-columns: 1.15fr 1fr .85fr; gap: 14px; }
+  .lane { padding: 14px 16px 16px; }
+  .lane.trade { border-color: var(--mint); }
+  .lane h3 { font-family: var(--pixel); font-weight: 600; font-size: 18px; margin-bottom: 8px; }
+  .lane .icons { display: flex; gap: 8px; margin-bottom: 10px; }
+  .lane .icons img { width: 34px; height: 34px; }
+  .lane p { color: var(--dim); font-size: 13.5px; line-height: 1.45; }
+  .lane.trade p b { color: var(--mint); font-weight: 600; }
+
+  .toast { position: absolute; left: 0; top: 78px; width: 340px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
+  .toast img { width: 36px; height: 36px; flex: none; }
+  .toast b { font-family: var(--pixel); font-weight: 600; font-size: 15px; display: block; }
+  .toast span { font-family: "DejaVu Sans Mono", monospace; font-size: 14px; color: var(--mint); }
+  .toast.alert { top: 162px; border-color: var(--danger); }
+  .toast.alert span { color: var(--danger); font-family: var(--body); }
+
+
+  .token { position: absolute; left: 0; top: 112px; width: 560px; padding: 14px 16px 15px; }
+  .token .head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .token .head img { width: 30px; height: 30px; }
+  .token .head b { font-family: var(--pixel); font-weight: 600; font-size: 18px; }
+  .token .ca { display: flex; gap: 8px; align-items: stretch; }
+  .token code { flex: 1; font-family: "DejaVu Sans Mono", monospace; font-size: 13px; color: var(--mint);
+                background: var(--night); border: var(--px) solid var(--frame); padding: 8px 10px; white-space: nowrap; user-select: all; }
+  .token code i { font-style: normal; color: var(--lavender); }
+  .token button { font-size: 15px; padding: 6px 14px; }
+  .token .note { margin-top: 10px; font-size: 13px; color: var(--dim); line-height: 1.45; }
+  .token .note b { color: var(--danger); font-weight: 600; }
+
+  /* ---------- dialogue box ---------- */
+  .dialog { display: flex; gap: 18px; padding: 18px 20px 16px; min-height: 196px; }
+  .guide { flex: none; width: 104px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .guide .portrait { width: 104px; height: 104px; display: grid; place-items: center; background: var(--dusk); border: var(--px) solid var(--frame); }
+  .guide .portrait img { width: 84px; height: 84px; }
+  .guide .name { font-family: var(--pixel); font-size: 14px; color: var(--lavender); }
+
+  .speech { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+  .line { display: none; font-size: 16px; line-height: 1.55; max-width: 62ch; }
+  .line.on { display: block; }
+  .line p + p { margin-top: 8px; }
+  .line b { color: var(--lavender); font-weight: 600; }
+  .line em { font-style: normal; color: var(--mint); }
+
+  ol.steps { list-style: none; counter-reset: s; margin-top: 8px; display: grid; gap: 7px; }
+  ol.steps li { counter-increment: s; display: flex; gap: 10px; align-items: baseline; }
+  ol.steps li::before {
+    content: counter(s); flex: none; font-family: var(--body); font-weight: 700; font-size: 13px;
+    color: var(--night); background: var(--lavender); width: 22px; height: 22px; display: inline-grid; place-items: center;
+    transform: translateY(-1px);
+  }
+  .warn { margin-top: 10px; color: var(--danger); font-size: 14.5px; }
+  .warn b { color: var(--danger); }
+
+  ul.rules { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 22px; margin-top: 2px; font-size: 14.5px; line-height: 1.45; }
+  ul.rules li { padding-left: 16px; position: relative; }
+  ul.rules li::before { content: ""; position: absolute; left: 0; top: .55em; width: 6px; height: 6px; background: var(--mint); }
+
+  .controls { margin-top: auto; padding-top: 12px; display: flex; align-items: center; gap: 12px; }
+  .pips { display: flex; gap: 6px; margin-right: auto; }
+  .pips i { width: 12px; height: 12px; background: var(--frame); }
+  .pips i.done { background: var(--lavender); }
+  .pips i.now { background: var(--mint); width: 28px; }
+
+  button {
+    font-family: var(--pixel); font-weight: 600; font-size: 17px; cursor: pointer;
+    padding: 9px 18px; border: var(--px) solid var(--frame); background: var(--dusk); color: var(--text);
+  }
+  button:hover:not(:disabled) { border-color: var(--lavender); }
+  button:focus-visible { outline: var(--px) solid var(--mint); outline-offset: 2px; }
+  button:disabled { opacity: .35; cursor: default; }
+  #next { background: var(--mint); border-color: var(--mint); color: var(--night); min-width: 132px; }
+  #next:hover { background: #8BFAD8; border-color: #8BFAD8; }
+  #next:active, #back:active:not(:disabled) { transform: translateY(2px); }
+  .keys { font-size: 12.5px; color: var(--dim); }
+</style>
+</head>
+<body>
+<div class="scene" aria-hidden="true"></div>
+
+<div class="app">
+  <div class="stage">
+    <div class="slide on">
+      <h1 class="title">Welcome to SolOS</h1>
+      <p class="sub">The trencher's operating system. Locked down so the only thing you have to watch is the chart.</p>
+    </div>
+
+    <div class="slide">
+      <h1 class="title">Make it permanent</h1>
+      <p class="sub">Running from a USB stick or ISO means live mode. It's great for a test drive, but nothing survives a reboot.</p>
+    </div>
+
+    <div class="slide">
+      <h1 class="title">Three browsers, three jobs</h1>
+      <div class="lanes">
+        <div class="lane frame trade">
+          <h3>Trading</h3>
+          <div class="icons"><img src="../icons/wallet.svg" alt=""><img src="../icons/pumpfun.svg" alt=""></div>
+          <p><b>Your wallet lives only here.</b> Trading Browser, Pump.fun, DEX Screener, Jupiter, Solscan.</p>
+        </div>
+        <div class="lane frame">
+          <h3>Social</h3>
+          <div class="icons"><img src="../icons/social.svg" alt=""><img src="../../icons/SolOS/scalable/apps/telegram.svg" alt=""><img src="../icons/chat.svg" alt=""></div>
+          <p>X, Telegram, Discord. No wallet, so a bad link there can't drain anything.</p>
+        </div>
+        <div class="lane frame">
+          <h3>Everything else</h3>
+          <div class="icons"><img src="../../icons/SolOS/scalable/apps/firefox-esr.svg" alt=""></div>
+          <p>Firefox. Links from other apps open here.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h1 class="title">Add your wallet</h1>
+      <p class="sub">Only Phantom and Solflare can be installed in the trading browser. Fake wallet extensions are blocked.</p>
+    </div>
+
+    <div class="slide">
+      <h1 class="title">Shield is already on</h1>
+      <div class="toast frame">
+        <img src="../icons/shield.svg" alt="">
+        <div><b>Address copied</b><span>7xKX…gAsU</span></div>
+      </div>
+      <div class="toast frame alert">
+        <img src="../icons/shield.svg" alt="">
+        <div><b>Address swap blocked</b><span>Your address was put back.</span></div>
+      </div>
+    </div>
+
+    <div class="slide">
+      <h1 class="title">Rules of the trenches</h1>
+      <p class="sub">That's the setup. These six habits do the rest.</p>
+      <div class="token frame">
+        <div class="head"><img src="../../icons/hicolor/scalable/apps/solos.svg" alt=""><b>SolOS community token</b></div>
+        <div class="ca"><code id="ca">CugJpxEfMAWdLDQnfGo7MxHeittHFZ9NFmieWw5<i>SoLoS</i></code><button id="copyca" type="button">Copy</button></div>
+        <p class="note">This is the <b>only</b> official contract. Anyone posting a different one is a scammer.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dialog frame" role="region" aria-live="polite">
+    <div class="guide">
+      <div class="portrait"><img src="../../icons/hicolor/scalable/apps/solos.svg" alt=""></div>
+      <div class="name">Guide</div>
+    </div>
+
+    <div class="speech">
+      <div class="line on">
+        <p>Hey, trencher. Two minutes and you're set up.</p>
+        <p>This system already does four things for you: <b>blocks ~477,000 scam and drainer sites</b>, <b>catches malware that swaps copied addresses</b>, <b>keeps your wallet in its own browser</b>, and <b>encrypts your connections against future quantum computers</b>.</p>
+      </div>
+
+      <div class="line">
+        <ol class="steps">
+          <li><span>Double-click <b>Install SolOS</b> on the desktop.</span></li>
+          <li><span>Tick <b>Encrypt system</b> and choose a strong password. A stolen laptop stays unreadable.</span></li>
+          <li><span>Reboot, remove the USB stick, and I'll see you on the other side.</span></li>
+        </ol>
+        <p class="warn">Just looking around? Skip this. You can install any time.</p>
+      </div>
+
+      <div class="line">
+        <p>Keeping these three apart is the whole trick.</p>
+        <p>A link someone drops in a chat opens in <b>Social</b> or <b>Firefox</b>, never where your wallet is. Read the alpha there, <em>sign only in Trading</em>.</p>
+      </div>
+
+      <div class="line">
+        <ol class="steps">
+          <li><span>Open <b>Trading Browser</b> from the dock.</span></li>
+          <li><span>Install <b>Phantom</b> or <b>Solflare</b> from the Chrome Web Store.</span></li>
+          <li><span>Better still, connect a <b>Ledger</b>. It works out of the box. Keep only trading money hot.</span></li>
+        </ol>
+        <p class="warn"><b>Never</b> type your seed phrase into a site, a chat or a "support" form.</p>
+      </div>
+
+      <div class="line">
+        <p>Every Solana address you copy shows up like that first card. Compare it with what you paste.</p>
+        <p>If something swaps it, you get the red one and your address goes back. Seeing it more than once means <b>this machine is infected</b>: don't send from it. To check a link, open the <b>SolOS Shield</b> icon in the dock.</p>
+      </div>
+
+      <div class="line">
+        <ul class="rules">
+          <li>Seed phrase stays on paper or your Ledger.</li>
+          <li>Check the first and last characters before you send.</li>
+          <li>Burner wallets for degen plays. Main bag stays cold.</li>
+          <li>DMs offering help are scams. Every time.</li>
+          <li>Revoke approvals you don't use anymore.</li>
+          <li>Shield blocks known threats, not a dev who dumps.</li>
+        </ul>
+      </div>
+
+      <div class="controls">
+        <div class="pips" id="pips"></div>
+        <span class="keys">← → to move</span>
+        <button id="back">Back</button>
+        <button id="next">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  var slides = document.querySelectorAll(".slide"), lines = document.querySelectorAll(".line");
+  var pips = document.getElementById("pips"), back = document.getElementById("back"), next = document.getElementById("next");
+  var i = 0, n = slides.length;
+  for (var k = 0; k < n; k++) pips.appendChild(document.createElement("i"));
+  function show() {
+    for (var k = 0; k < n; k++) {
+      slides[k].classList.toggle("on", k === i);
+      lines[k].classList.toggle("on", k === i);
+      pips.children[k].className = k < i ? "done" : (k === i ? "now" : "");
+    }
+    back.disabled = i === 0;
+    next.textContent = i === n - 1 ? "Start trenching" : "Next";
+  }
+  next.onclick = function () {
+    if (i < n - 1) { i++; show(); return; }
+    window.close();
+    next.textContent = "Close this window";
+  };
+  back.onclick = function () { if (i > 0) { i--; show(); } };
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") next.click();
+    if (e.key === "ArrowLeft") back.click();
+  });
+
+  document.getElementById("copyca").onclick = function () {
+    var t = document.getElementById("ca").textContent, b = this;
+    function done() { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1600); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var r = document.createRange(); r.selectNodeContents(document.getElementById("ca"));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      try { document.execCommand("copy"); done(); } catch (e) {}
+    }
+  };
+  show();
+</script>
+</body>
+</html>

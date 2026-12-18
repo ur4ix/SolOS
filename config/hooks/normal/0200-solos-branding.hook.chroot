@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+rm -f /etc/os-release
+cat > /etc/os-release <<'OSR'
+PRETTY_NAME="SolOS (based on Debian 13)"
+NAME="SolOS"
+VERSION_ID="0.1"
+VERSION="0.1"
+ID=solos
+ID_LIKE=debian
+HOME_URL="https://github.com/"
+LOGO=solos
+OSR

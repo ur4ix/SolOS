@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="name">
+  <title id="name">Pixel art trading candles icon</title>
+  <path id="first" fill="#ab78fa" d="M15 27h4v6h4v13h-4v7h-4v-7h-4V33h4z"/>
+  <path id="second" fill="#3fdcaf" d="M30 19h4v6h4v15h-4v8h-4v-8h-4V25h4z"/>
+  <path id="third" fill="#57e5bc" d="M45 11h4v7h4v14h-4v8h-4v-8h-4V18h4z"/>
+  <path fill="#8452d3" d="M19 33h4v13h-4z"/>
+  <path fill="#15aa90" d="M34 25h4v15h-4zM49 18h4v14h-4z"/>
+</svg>

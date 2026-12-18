@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Applies the SolOS look on first login of each user."""
+import os, subprocess, time
+
+# Installer icon: on the desktop only in live mode
+import glob, shutil
+desk = os.path.expanduser("~/Desktop")
+live = "boot=live" in open("/proc/cmdline").read()
+if live:
+    src = (glob.glob("/usr/share/applications/*install-debian*.desktop") + glob.glob("/usr/share/applications/calamares*.desktop"))[:1]
+    already = glob.glob(os.path.join(desk, "*install*.desktop"))
+    if src and not already:
+        os.makedirs(desk, exist_ok=True)
+        dst = os.path.join(desk, "install-solos.desktop")
+        shutil.copy(src[0], dst); os.chmod(dst, 0o755)
+else:
+    for f in glob.glob(os.path.join(desk, "*install*.desktop")) + glob.glob(os.path.join(desk, "*calamares*.desktop")):
+        try: os.remove(f)
+        except OSError: pass
+
+mark = os.path.expanduser("~/.config/solos-firstrun-done")
+if os.path.exists(mark):
+    raise SystemExit(0)
+
+import dbus
+bus = dbus.SessionBus()
+shell = None
+for _ in range(60):  # wait for plasmashell (up to ~60 s)
+    try:
+        shell = dbus.Interface(bus.get_object("org.kde.plasmashell", "/PlasmaShell"), "org.kde.PlasmaShell")
+        break
+    except dbus.DBusException:
+        time.sleep(1)
+
+def run(*cmd):
+    try:
+        subprocess.run(cmd, timeout=60)
+    except Exception:
+        pass
+
+# VirtualBox: start in a usable resolution (largest mode up to 1920x1080)
+def vm_resolution():
+    try:
+        virt = subprocess.run(["systemd-detect-virt"], capture_output=True, text=True).stdout.strip()
+        if virt != "oracle":
+            return
+        import json
+        data = json.loads(subprocess.run(["kscreen-doctor", "-j"], capture_output=True, text=True, timeout=20).stdout)
+        for out in data.get("outputs", []):
+            if not out.get("enabled"):
+                continue
+            best, area = None, 0
+            for m in out.get("modes", []):
+                w, h = m["size"]["width"], m["size"]["height"]
+                if w <= 1920 and h <= 1080 and w * h > area:
+                    best, area = m, w * h
+            cur = next((m for m in out.get("modes", []) if m.get("id") == out.get("currentModeId")), None)
+            cur_area = cur["size"]["width"] * cur["size"]["height"] if cur else 0
+            if best and area > cur_area:
+                run("kscreen-doctor", "output.%s.mode.%s" % (out["name"], best["id"]))
+    except Exception:
+        pass
+
+vm_resolution()
+run("plasma-apply-lookandfeel", "-a", "org.kde.breezedark.desktop")
+run("plasma-apply-colorscheme", "SolOS")
+# Breeze Dark resets the icon theme to breeze-dark: put the SolOS icons back
+run("kwriteconfig6", "--file", "kdeglobals", "--group", "Icons", "--key", "Theme", "SolOS")
+for p in glob.glob("/usr/lib/*/libexec/plasma-changeicons") + glob.glob("/usr/libexec/plasma-changeicons"):
+    run(p, "SolOS")
+    break
+run("plasma-apply-wallpaperimage", "/usr/share/wallpapers/SolOS/solos.png")
+if shell is not None:
+    try:
+        with open("/usr/share/solos/panel-layout.js") as f:
+            shell.evaluateScript(f.read())
+    except Exception:
+        pass
+
+os.makedirs(os.path.dirname(mark), exist_ok=True)
+open(mark, "w").close()
+subprocess.Popen(["/usr/local/bin/solos-welcome"])

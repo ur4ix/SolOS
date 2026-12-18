@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SolOS Token
+Comment=SolOS community token on pump.fun
+Exec=/usr/local/bin/solos-trade https://pump.fun/coin/CugJpxEfMAWdLDQnfGo7MxHeittHFZ9NFmieWw5SoLoS
+Icon=/usr/share/icons/hicolor/scalable/apps/solos.svg
+Terminal=false
+Categories=Network;Finance;

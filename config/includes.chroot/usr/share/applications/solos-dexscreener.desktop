@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=DEX Screener
+Comment=Charts and new pairs
+Exec=/usr/local/bin/solos-trade https://dexscreener.com/solana
+Icon=/usr/share/solos/icons/dexscreener.svg
+Terminal=false
+Categories=Network;Finance;

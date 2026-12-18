@@ -1,0 +1,23 @@
+#!/bin/sh
+# SolOS boot splash: dark screen, SolOS logo in the middle, spinner below.
+set -e
+S=/usr/share/plymouth/themes/spinner
+D=/usr/share/plymouth/themes/solos
+[ -d "$S" ] || { echo "spinner theme missing, skipping splash"; exit 0; }
+rm -rf "$D"; cp -r "$S" "$D"
+mv "$D/spinner.plymouth" "$D/solos.plymouth"
+F="$D/solos.plymouth"
+sed -i 's/^Name=.*/Name=SolOS/; s#themes/spinner#themes/solos#g' "$F"
+setkey() { # key value -> replace or add under [two-step]
+  if grep -q "^$1=" "$F"; then sed -i "s#^$1=.*#$1=$2#" "$F"; else sed -i "/^\[two-step\]/a $1=$2" "$F"; fi
+}
+setkey BackgroundStartColor 0x0A0A12
+setkey BackgroundEndColor 0x0A0A12
+setkey WatermarkHorizontalAlignment .5
+setkey WatermarkVerticalAlignment .42
+setkey HorizontalAlignment .5
+setkey VerticalAlignment .75
+setkey UseFirmwareBackground false
+cp /usr/share/solos/plymouth-logo.png "$D/watermark.png"
+plymouth-set-default-theme solos
+update-initramfs -u -k all || true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to SolOS
+Comment=Quick setup guide
+Exec=/usr/local/bin/solos-welcome
+Icon=/usr/share/solos/icons/solos-logo.svg
+Terminal=false
+Categories=System;

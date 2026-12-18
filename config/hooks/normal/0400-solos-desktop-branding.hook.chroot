@@ -1,0 +1,39 @@
+#!/bin/sh
+set -e
+
+# Avatar for the live user (lock screen, login, menu)
+mkdir -p /var/lib/AccountsService/icons /var/lib/AccountsService/users
+cp /usr/share/solos/avatar.png /var/lib/AccountsService/icons/trencher
+printf '[User]\nIcon=/var/lib/AccountsService/icons/trencher\n' > /var/lib/AccountsService/users/trencher
+cp /usr/share/solos/avatar.png /etc/skel/.face.icon
+cp /usr/share/solos/avatar.png /etc/skel/.face
+
+# Installer: Debian branding -> SolOS
+if [ -d /etc/calamares/branding/debian ]; then
+  rm -rf /etc/calamares/branding/solos
+  cp -r /etc/calamares/branding/debian /etc/calamares/branding/solos
+  B=/etc/calamares/branding/solos
+  sed -i 's/^componentName:.*/componentName:  solos/' $B/branding.desc
+  # rename product strings, but keep the EFI boot entry name untouched
+  sed -i '/bootloaderEntryName/!s/Debian GNU\/Linux/SolOS/g; /bootloaderEntryName/!s/Debian/SolOS/g' $B/branding.desc
+  for f in $(grep -oE '(productLogo|productIcon|productWelcome):[[:space:]]*"?[^"]+' $B/branding.desc | sed -E 's/.*:[[:space:]]*"?//'); do
+    [ -f "$B/$f" ] && cp /usr/share/solos/logo-256.png "$B/$f"
+  done
+  [ -f $B/show.qml ] && sed -i 's/Debian/SolOS/g' $B/show.qml
+  sed -i 's/^branding:.*/branding: solos/' /etc/calamares/settings.conf
+fi
+for f in /usr/share/applications/*install-debian*.desktop /etc/skel/Desktop/*install-debian*.desktop; do
+  [ -f "$f" ] && sed -i 's/^Name=.*/Name=Install SolOS/; s/^Name\[\(.*\)\]=.*//' "$f"
+done
+# Installer icon only in live mode (added by solos-firstrun), never in installed systems
+rm -f /etc/skel/Desktop/*install*.desktop /etc/skel/Desktop/*calamares*.desktop
+# KDE browser integration ships an unpacked Chromium extension that our extension policy blocks
+apt-get purge -y plasma-browser-integration || # KDE's own welcome app: SolOS shows its own guide (solos-welcome) instead
+apt-get purge -y plasma-welcome || true
+true
+rm -f /usr/share/chromium/extensions/*plasma* /etc/chromium/native-messaging-hosts/org.kde.plasma.browser_integration.json || # KDE's own welcome app: SolOS shows its own guide (solos-welcome) instead
+apt-get purge -y plasma-welcome || true
+true
+# KDE's own welcome app: SolOS shows its own guide (solos-welcome) instead
+apt-get purge -y plasma-welcome || true
+true

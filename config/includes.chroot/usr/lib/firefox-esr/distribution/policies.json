@@ -1,0 +1,13 @@
+{
+  "policies": {
+    "DNSOverHTTPS": {
+      "Enabled": false,
+      "Locked": true
+    },
+    "DisableTelemetry": true,
+    "DisableFirefoxStudies": true,
+    "PasswordManagerEnabled": false,
+    "OfferToSaveLogins": false,
+    "PostQuantumKeyAgreementEnabled": true
+  }
+}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=SolOS Shield
+Comment=Phishing filter and Clipboard Guard status
+Exec=konsole --hold -e /usr/local/bin/solos-shield status
+Icon=/usr/share/solos/icons/shield.svg
+Terminal=false
+Categories=System;Security;

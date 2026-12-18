@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 64 64" shape-rendering="crispEdges" role="img" aria-labelledby="name">
+<title id="name">Pixel art System Monitor</title>
+<path fill="#53575b" d="M16 10h32v3h4v4h3v30h-3v4h-4v3H16v-3h-4v-4H9V17h3v-4h4z"/>
+<path fill="#282c31" d="M16 13h32v3h4v32h-4v3H16v-3h-4V16h4z"/>
+<path fill="#bfb5a6" d="M18 20h28v2h2v18h-2v2H18v-2h-2V22h2zm2 3v15h24V23z" fill-rule="evenodd"/>
+<path fill="#eae2d4" d="M29 43h6v3h7v3H22v-3h7z"/>
+<path fill="#efb669" d="M22 33h5v-3h3v-3h3v4h3v2h2v-3h4v3h-2v3h-7v-2h-3v-1h-1v3h-7z"/>
+</svg>

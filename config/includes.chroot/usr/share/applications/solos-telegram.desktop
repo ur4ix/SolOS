@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Telegram
+Comment=Telegram in a separate social profile (web app, always up to date)
+Exec=/usr/local/bin/solos-social https://web.telegram.org/a/
+Icon=telegram
+Terminal=false
+Categories=Network;Chat;

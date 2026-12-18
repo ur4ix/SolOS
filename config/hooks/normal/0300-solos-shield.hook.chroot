@@ -1,0 +1,7 @@
+#!/bin/sh
+set -e
+mkdir -p /var/lib/solos-shield/cache
+[ -f /var/lib/solos-shield/blocklist.hosts ] || echo "# empty" > /var/lib/solos-shield/blocklist.hosts
+chmod 644 /var/lib/solos-shield/blocklist.hosts
+chmod 755 /usr/local/bin/solos-shield /usr/lib/solos-shield/*.py
+systemctl enable solos-shield-update.timer || true

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=X
+Comment=X (Twitter) in a separate social profile
+Exec=/usr/local/bin/solos-social https://x.com
+Icon=/usr/share/solos/icons/social.svg
+Terminal=false
+Categories=Network;
